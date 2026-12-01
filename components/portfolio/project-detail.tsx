@@ -1,0 +1,19 @@
+'use client';
+import Link from 'next/link';
+import { ImageIcon, LockKeyhole, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useState } from 'react';
+import type { Project } from '@/lib/projects';
+function DejaBrewCarousel({images}:{images:Project['images']}){
+ const [index,setIndex]=useState(0);
+ const total=images.length+1;
+ const move=(step:number)=>setIndex(current=>(current+step+total)%total);
+ return <div className="media-carousel" role="region" aria-label="Deja Brew project media" aria-roledescription="carousel">
+  <figure key={index}>
+   {index===0?<video controls preload="metadata" aria-label="Deja Brew gameplay video" src="/projects/deja-brew/gameplay.mp4"/>:<img src={images[index-1].src} alt={images[index-1].alt}/>}
+   <figcaption aria-live="polite">{index===0?'Deja Brew gameplay.':images[index-1].caption}</figcaption>
+  </figure>
+  <div className="carousel-controls"><button type="button" onClick={()=>move(-1)} aria-label="Previous media"><ChevronLeft size={20}/></button><span aria-live="polite">{index+1} / {total}</span><button type="button" onClick={()=>move(1)} aria-label="Next media"><ChevronRight size={20}/></button></div>
+ </div>;
+}
+
+export default function ProjectDetail({project}:{project:Project}){return <main id="main" className="project-detail-page"><div className="case-toolbar"><span>Megan Penn <span className="toolbar-divider">/</span> Selected work</span><Link className="detail-close" href="/projects">← All projects</Link></div><div className="case-content"><header className="case-heading"><p className="eyebrow">{project.category} · {project.status}</p><h2 id="project-title">{project.title}</h2><p className="case-lead">{project.description}</p></header><div className="case-facts"><section><h3>Timeline</h3><p>{project.timeline}</p></section><section><h3>My role</h3><p>{project.role}</p></section><section><h3>Tech stack</h3><div className="tech-tags">{project.tools.split(' · ').map(tool=><span key={tool}>{tool}</span>)}</div></section></div><div className="case-columns"><div><section className="case-section"><p className="eyebrow">01 · The project</p><h3>Brief</h3><p>{project.detail}</p></section><section className="case-section"><p className="eyebrow">02 · The work</p><h3>Project highlights</h3><ul className="project-highlights">{project.highlights.map(item=><li key={item}>{item}</li>)}</ul></section><section className="case-section"><p className="eyebrow">03 · The experience</p><h3>Design focus</h3><p>{project.focus}</p></section></div><aside className="case-media">{project.confidential?<div className="confidential-note"><LockKeyhole size={26} aria-hidden="true"/><h3>Confidential work</h3><p>Project images and links are not shared due to confidentiality. This overview describes my role and contributions.</p></div>:<><section className="case-preview"><h3>Project previews</h3>{project.id==='deja-brew'?<DejaBrewCarousel images={project.images}/>:project.images.length?project.images.map(image=><figure key={image.src}><img src={image.src} alt={image.alt}/>{image.caption&&<figcaption>{image.caption}</figcaption>}</figure>):<div className="preview-placeholder"><ImageIcon size={32} strokeWidth={1.3} aria-hidden="true"/><p>Preview images coming soon.</p></div>}</section><section className="case-section case-links"><h3>Links</h3>{project.id==='deja-brew'?<div className="download-links"><a className="button primary" href="/projects/deja-brew/deja-brew-mac.zip" download>Download for Mac</a><a className="button primary" href="/projects/deja-brew/deja-brew-windows.zip" download>Download for Windows</a><a className="button primary" href="/projects/deja-brew/deja-brew-source.zip" download>Download source code</a></div>:project.url?<a className="button primary" href={project.url} target="_blank" rel="noreferrer">{project.linkLabel}</a>:<p className="link-pending">{project.linkLabel} link coming soon.</p>}</section></>}</aside></div></div></main>;}
