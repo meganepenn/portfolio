@@ -21,3 +21,8 @@ nav a[aria-current=page]:not(.contact-button){color:#414bc4;font-weight:600}nav 
 .project-detail-page{background:#f4f8ff;min-height:100vh}.project-detail-page .case-toolbar{position:relative}.stack-card{text-decoration:none;color:inherit}.image-button{text-decoration:none}.download-links .button{margin:0}
 
 .case-preview .project-video{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#111}
+
+.case-links > p:has(.button) { margin-bottom: 20px; }
+
+.case-links .clik-source-note { margin-bottom: 20px; }
+.media-carousel img { max-height: 650px; width: auto; margin: 0 auto; }
