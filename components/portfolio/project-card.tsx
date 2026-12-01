@@ -4,8 +4,8 @@ import type { Project } from '@/lib/projects';
 export const covers: Record<string, {first:string;second:string;caption:string;icon:typeof BookOpen}> = {
  storybook:{first:'A new',second:'chapter.',caption:'A student perspective on study abroad.',icon:Plane},
  events:{first:'Clik',second:'Connect.',caption:'Events, interests, and community.',icon:CalendarDays},
- stem:{first:'Women in',second:'STEM.',caption:'Visualizing challenges for Women in STEM',icon:ChartColumn},
- 'junimos-guide':{first:'Junimo’s',second:'Guide',caption:'Stardew made simple',icon:BookOpen},
+ stem:{first:'Women in',second:'STEM.',caption:'Visualizing challenges for Women in STEM.',icon:ChartColumn},
+ 'junimos-guide':{first:'Junimo’s',second:'Guide',caption:'Stardew made simple.',icon:BookOpen},
  'deja-brew':{first:'Deja',second:'Brew',caption:'A day at the café.',icon:Coffee},
  'campus-navigation':{first:'Find your',second:'way.',caption:'Campus navigation · 48-hour build',icon:MapPin}
 };
