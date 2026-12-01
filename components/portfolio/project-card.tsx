@@ -3,7 +3,7 @@ import { BookOpen, Coffee, MapPin, Plane, CalendarDays, ChartColumn } from 'luci
 import type { Project } from '@/lib/projects';
 export const covers: Record<string, {first:string;second:string;caption:string;icon:typeof BookOpen}> = {
  storybook:{first:'A new',second:'chapter.',caption:'A student perspective on study abroad.',icon:Plane},
- events:{first:'Find your',second:'people.',caption:'Events, interests, and community.',icon:CalendarDays},
+ events:{first:'Clik',second:'Connect.',caption:'Events, interests, and community.',icon:CalendarDays},
  stem:{first:'Women in',second:'STEM.',caption:'Representation, told through data.',icon:ChartColumn},
  'junimos-guide':{first:'Junimo’s',second:'Guide',caption:'A little progress, every day.',icon:BookOpen},
  'deja-brew':{first:'Deja',second:'Brew',caption:'A day at the café.',icon:Coffee},
