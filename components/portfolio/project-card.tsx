@@ -13,7 +13,7 @@ function ProjectCard({project}:{project:Project}) {
  const cover=covers[project.id];const Icon=cover.icon;
  return <article className="project-card"><Link className={'image-button typographic-preview '+project.id} href={`/projects/${project.id}`} aria-label={`Read about ${project.title}`}>
  <div className="project-cover"><Icon size={36} strokeWidth={1.4} aria-hidden="true"/><span className="cover-title">{cover.first}{cover.second&&<><br/><em>{cover.second}</em></>}</span><span className="cover-caption">{cover.caption}</span></div>
- <span className={'tag '+project.id}>{project.category}</span></Link><div className="card-body"><h3>{project.title}</h3><p>{project.description}</p><div className="card-bottom"><Link className="text-link" href={`/projects/${project.id}`}>View Project Details</Link>{project.year&&<span className="year">{project.year}</span>}</div></div></article>;
+ <span className={'tag '+project.id}>{project.category}</span></Link><div className="card-body"><h3>{project.title}</h3><p>{project.description}</p><span className="card-project-type">{project.collaboration} project</span><div className="card-bottom"><Link className="text-link" href={`/projects/${project.id}`}>View Project Details</Link>{project.year&&<span className="year">{project.year}</span>}</div></div></article>;
 }
 
 export default ProjectCard;
